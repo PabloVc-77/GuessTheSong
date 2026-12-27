@@ -13,6 +13,7 @@ PERFECT_BONUS = 5
 MIN_MATCHING_ANCHOR = 0
 # No escoger cortes demasiado cerca del final de la canción.
 MIN_REMAINING_AFTER_CUT = 10
+EXTRA_WORDS_IN_SOLUTION = 10
 
 class ContinueLyricsGame:
     """Prepara y evalúa rondas a partir de letras LRC sincronizadas."""
@@ -192,4 +193,4 @@ class ContinueLyricsGame:
             return ""
 
         words = self._display_words(self.answer_lyrics)
-        return " ".join(words[:word_count])
+        return " ".join(words[:word_count + EXTRA_WORDS_IN_SOLUTION])
